@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Use - YouTube to GIF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .code-block {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+    }
+    .step-number {
+      background: #3b82f6;
+      color: white;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.875rem;
+    }
+    .highlight {
+      background: #fef3c7;
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <a href="/" class="text-xl font-semibold text-gray-900 hover:text-blue-600">YouTube to GIF</a>
+        <div class="flex items-center gap-6">
+          <a href="/" class="text-sm text-gray-600 hover:text-gray-900">← Back to Converter</a>
+          <a href="/sample_input.csv" download class="bg-blue-600 text-white text-sm px-3 py-1 rounded-md hover:bg-blue-700 transition-colors">
+            Download Sample CSV
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-4">How to Use YouTube to GIF Converter</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Complete guide for converting YouTube videos to high-quality GIFs. Supports both single conversions and bulk processing from CSV files.
+      </p>
+    </div>
+
+    <!-- Quick Start -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium mr-3">Quick Start</span>
+        Get Started in 3 Steps
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="step-number mx-auto mb-4">1</div>
+          <h3 class="font-semibold mb-2">Configure Settings</h3>
+          <p class="text-gray-600 text-sm">Set your preferred FPS and quality</p>
+        </div>
+        <div class="text-center">
+          <div class="step-number mx-auto mb-4">2</div>
+          <h3 class="font-semibold mb-2">Enter YouTube URL</h3>
+          <p class="text-gray-600 text-sm">Paste the video link and set time range</p>
+        </div>
+        <div class="text-center">
+          <div class="step-number mx-auto mb-4">3</div>
+          <h3 class="font-semibold mb-2">Generate GIF</h3>
+          <p class="text-gray-600 text-sm">Click convert and download your GIF</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">⚙️ Global Settings</h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Frame Rate (FPS)</h3>
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <ul class="space-y-2 text-sm">
+              <li><span class="highlight">7-15 FPS:</span> Smooth animation, smaller file size (recommended for web)</li>
+              <li><span class="highlight">16-24 FPS:</span> Cinematic quality, balanced size</li>
+              <li><span class="highlight">25-60 FPS:</span> Ultra-smooth, larger file size (for high-action scenes)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-3">Quality Presets</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <h4 class="font-medium mb-2">Resolution Options:</h4>
+              <ul class="space-y-1 text-sm">
+                <li><span class="highlight">144p:</span> 256×144 (tiny file size)</li>
+                <li><span class="highlight">240p:</span> 426×240 (small file size)</li>
+                <li><span class="highlight">360p:</span> 640×360 (good balance)</li>
+                <li><span class="highlight">480p:</span> 854×480 (recommended)</li>
+              </ul>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <h4 class="font-medium mb-2">High Quality:</h4>
+              <ul class="space-y-1 text-sm">
+                <li><span class="highlight">720p:</span> 1280×720 (HD quality)</li>
+                <li><span class="highlight">1080p:</span> 1920×1080 (Full HD)</li>
+                <li><span class="highlight">1440p:</span> 2560×1440 (2K quality)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Conversion -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">🎬 Single Video Conversion</h2>
+      
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">1</div>
+            Get YouTube Video URL
+          </h3>
+          <div class="ml-11 space-y-3">
+            <p class="text-gray-700">Copy the URL from any YouTube video:</p>
+            <div class="code-block">
+              https://www.youtube.com/watch?v=6xKWiCMKKJg<br>
+              https://youtu.be/6xKWiCMKKJg<br>
+              https://www.youtube.com/watch?v=6xKWiCMKKJg&t=120s
+            </div>
+            <p class="text-sm text-gray-600">💡 All YouTube URL formats are supported, including timestamped links.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">2</div>
+            Set Time Range
+          </h3>
+          <div class="ml-11 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">Start Time (seconds)</h4>
+                <p class="text-sm text-gray-600 mb-2">When to begin the GIF</p>
+                <div class="code-block">Examples: 0, 10, 65, 120</div>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">End Time (seconds)</h4>
+                <p class="text-sm text-gray-600 mb-2">When to end the GIF</p>
+                <div class="code-block">Examples: 15, 30, 90, 180</div>
+              </div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 class="font-medium text-blue-900 mb-2">⏱️ Time Calculation Tips:</h4>
+              <ul class="text-sm text-blue-800 space-y-1">
+                <li>• <strong>2 minute mark:</strong> 120 seconds</li>
+                <li>• <strong>3:30 mark:</strong> 210 seconds (3×60 + 30)</li>
+                <li>• <strong>Keep GIFs short:</strong> 3-10 seconds work best</li>
+                <li>• <strong>Maximum recommended:</strong> 30 seconds for reasonable file size</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">3</div>
+            Generate and Download
+          </h3>
+          <div class="ml-11 space-y-3">
+            <p class="text-gray-700">Click "Convert to GIF" to start the process. You'll see real-time progress:</p>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center space-x-2">
+                  <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <span><strong>Downloading:</strong> Fetching video segment from YouTube</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <div class="w-3 h-3 bg-blue-400 rounded-full"></div>
+                  <span><strong>Encoding:</strong> Converting to optimized GIF format</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                  <span><strong>Complete:</strong> GIF ready for download</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk Processing -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">📊 Bulk Processing with CSV</h2>
+      
+      <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+        <h3 class="font-medium text-green-900 mb-2">🚀 Perfect for:</h3>
+        <ul class="text-sm text-green-800 space-y-1">
+          <li>• Converting multiple video segments at once</li>
+          <li>• Creating GIF collections or series</li>
+          <li>• Batch processing for social media content</li>
+          <li>• Automating repetitive conversion tasks</li>
+        </ul>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">1</div>
+            Prepare Your CSV File
+          </h3>
+          <div class="ml-11 space-y-4">
+            <h4 class="font-medium text-gray-900">Required CSV Format:</h4>
+            <div class="code-block">
+serial,ytLink,startTime,endTime<br>
+1,https://www.youtube.com/watch?v=6xKWiCMKKJg,10,20<br>
+2,https://www.youtube.com/watch?v=0tMMzqWIbcw,20,30<br>
+30,https://www.youtube.com/watch?v=1_MgGDb5QgA,50,80
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">Column Descriptions:</h4>
+                <ul class="space-y-2 text-sm">
+                  <li><span class="highlight">serial:</span> Unique identifier (becomes filename)</li>
+                  <li><span class="highlight">ytLink:</span> Full YouTube URL</li>
+                  <li><span class="highlight">startTime:</span> Start time in seconds</li>
+                  <li><span class="highlight">endTime:</span> End time in seconds</li>
+                </ul>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">Pro Tips:</h4>
+                <ul class="space-y-2 text-sm text-blue-800">
+          
+                  <li>• Keep time segments under 30 seconds</li>
+                  <li>• Double-check all YouTube URLs work</li>
+                  <li>• Serial becomes the GIF filename (Example: 1.csv)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">2</div>
+            Upload and Process
+          </h3>
+          <div class="ml-11 space-y-4">
+            <ol class="space-y-3 text-gray-700">
+              <li><strong>1.</strong> Click "Choose File" and select your CSV</li>
+              <li><strong>2.</strong> Verify the file shows correct number of rows</li>
+              <li><strong>3.</strong> Click "Process CSV" to start batch conversion</li>
+              <li><strong>4.</strong> Monitor progress in real-time</li>
+            </ol>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <h4 class="font-medium text-yellow-900 mb-2">⚡ Processing Details:</h4>
+              <ul class="text-sm text-yellow-800 space-y-1">
+                <li>• Processes multiple videos simultaneously (configurable concurrency)</li>
+                <li>• Shows real-time progress for each video</li>
+                <li>• Handles errors gracefully (continues with remaining videos)</li>
+                <li>• Updates CSV with results and download URLs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+            <div class="step-number mr-3">3</div>
+            Download Results
+          </h3>
+          <div class="ml-11 space-y-4">
+            <p class="text-gray-700">After processing completes, you'll get:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">📄 Updated CSV File</h4>
+                <ul class="space-y-1 text-sm">
+                  <li>• All original data preserved</li>
+                  <li>• New <span class="highlight">gifUrl</span> column added</li>
+                  <li>• New <span class="highlight">gifName</span> column added</li>
+                  <li>• Error messages for failed conversions</li>
+                </ul>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-medium mb-2">🎬 Individual GIF Files</h4>
+                <ul class="space-y-1 text-sm">
+                  <li>• Accessible via URLs in CSV</li>
+                  <li>• Named using serial numbers</li>
+                  <li>• Ready for download or sharing</li>
+                  <li>• Optimized for web use</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample CSV -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">📋 Sample CSV Template</h2>
+      
+      <div class="space-y-4">
+        <p class="text-gray-700">Download our sample CSV file to get started quickly:</p>
+        
+        <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+          <div>
+            <h3 class="font-medium text-gray-900">sample_input.csv</h3>
+            <p class="text-sm text-gray-600">Contains 3 example conversions with different YouTube videos</p>
+          </div>
+          <a href="/sample_input.csv" download 
+             class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors flex items-center space-x-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+            </svg>
+            <span>Download Sample</span>
+          </a>
+        </div>
+        
+        <div class="bg-gray-50 p-4 rounded-lg">
+          <h4 class="font-medium mb-2">Sample Content:</h4>
+          <div class="code-block">
+serial,ytLink,startTime,endTime<br>
+1,https://www.youtube.com/watch?v=6xKWiCMKKJg,10,20<br>
+2,https://www.youtube.com/watch?v=0tMMzqWIbcw,20,30<br>
+30,https://www.youtube.com/watch?v=1_MgGDb5QgA,50,80
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section class="bg-white rounded-xl p-8 mb-8 border border-gray-200">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">🔧 Troubleshooting</h2>
+      
+      <div class="space-y-6">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 class="font-medium text-red-900 mb-3">Common Issues & Solutions:</h3>
+          
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-medium text-red-800">❌ "Invalid input: endTime must be greater than startTime"</h4>
+              <p class="text-sm text-red-700 mt-1">
+                <strong>Solution:</strong> Check that your end time is larger than start time. Both should be in seconds.
+              </p>
+            </div>
+            
+            <div>
+              <h4 class="font-medium text-red-800">❌ "Failed to create GIF"</h4>
+              <p class="text-sm text-red-700 mt-1">
+                <strong>Possible causes:</strong> Video unavailable, invalid time range, or network issues. Try with a different video.
+              </p>
+            </div>
+            
+            <div>
+              <h4 class="font-medium text-red-800">❌ Large file sizes</h4>
+              <p class="text-sm text-red-700 mt-1">
+                <strong>Solution:</strong> Use lower FPS (7-15), smaller resolution (360p-480p), or shorter time segments (3-10 seconds).
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h3 class="font-medium text-blue-900 mb-3">💡 Optimization Tips:</h3>
+          <ul class="space-y-2 text-sm text-blue-800">
+            <li>• <strong>For web sharing:</strong> Use 480p @ 10-15 FPS</li>
+            <li>• <strong>For high quality:</strong> Use 720p @ 20-24 FPS</li>
+            <li>• <strong>For fast loading:</strong> Keep GIFs under 5 seconds</li>
+            <li>• <strong>For social media:</strong> Check platform size limits</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="text-center text-gray-600 text-sm">
+      <p>Need help? Check the terminal logs for detailed processing information.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YouTube to GIF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black">
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <div class="flex items-end justify-between mb-6">
+      <h1 class="text-2xl font-semibold tracking-tight">YouTube to GIF</h1>
+      <div class="flex items-center gap-4">
+        <a href="/manual.html" class="text-sm text-blue-600 hover:text-blue-800 underline">How to Use</a>
+        <span class="text-xs text-gray-600">View terminal for detailed logs</span>
+      </div>
+    </div>
+
+    <section class="bg-white border border-gray-200 rounded-xl p-6 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-medium">Settings</h2>
+        <button id="resetSettings" type="button" class="text-xs text-gray-600 hover:text-black underline">Reset defaults</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <label class="block text-sm">Frame Rate (FPS)
+          <input id="settingFps" type="number" min="7" max="60" step="1"
+               class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black placeholder-gray-500 px-3 py-2 focus:outline-none focus:border-black" />
+        </label>
+        <label class="block text-sm">Quality
+          <select id="settingQuality"
+            class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black px-3 py-2 focus:outline-none focus:border-black">
+            <option value="144p">144p</option>
+            <option value="240p">240p</option>
+            <option value="360p">360p</option>
+            <option value="480p">480p</option>
+            <option value="720p">720p</option>
+            <option value="1080p">1080p</option>
+            <option value="1440p">1440p</option>
+          </select>
+        </label>
+      </div>
+      <p id="settingsSummary" class="mt-3 text-xs text-gray-600"></p>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Single Convert -->
+      <section class="bg-white border border-gray-200 rounded-xl p-6">
+        <h2 class="text-lg font-medium mb-4">Single Convert</h2>
+
+        <label class="block text-sm mb-2">YouTube Link
+          <input id="ytLink" type="text" placeholder="https://www.youtube.com/watch?v=..."
+                 class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black placeholder-gray-500 px-3 py-2 focus:outline-none focus:border-black" />
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm">Start (sec)
+            <input id="startTime" type="number" min="0" step="0.001" placeholder="e.g., 10"
+                   class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black placeholder-gray-500 px-3 py-2 focus:outline-none focus:border-black" />
+          </label>
+          <label class="block text-sm">End (sec)
+            <input id="endTime" type="number" min="0" step="0.001" placeholder="e.g., 15"
+                   class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black placeholder-gray-500 px-3 py-2 focus:outline-none focus:border-black" />
+          </label>
+        </div>
+
+        <button id="convertBtn"
+                class="mt-3 inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-white text-sm hover:bg-neutral-800 disabled:opacity-50">
+          Convert to GIF
+        </button>
+
+        <!-- Progress (hidden until job starts) -->
+        <div id="singleProgress" class="mt-4 hidden">
+          <div class="h-2 w-full bg-gray-200 rounded">
+            <div id="singleBar" class="h-2 bg-black rounded" style="width:0%"></div>
+          </div>
+          <div id="singleStatus" class="mt-2 text-xs text-gray-700"></div>
+        </div>
+
+        <!-- Result -->
+        <div id="singleResult" class="mt-3 text-sm"></div>
+      </section>
+
+      <!-- CSV Upload -->
+      <section class="bg-white border border-gray-200 rounded-xl p-6">
+        <h2 class="text-lg font-medium mb-4">Bulk Convert</h2>
+        <form id="csvForm" action="/process-csv" method="post" enctype="multipart/form-data" class="space-y-3">
+          <label class="block text-sm">CSV File
+            <input id="csvFile" name="csv" type="file" accept=".csv,text/csv" required
+                   class="mt-1 w-full rounded-md border border-gray-300 bg-white text-black px-3 py-2 focus:outline-none focus:border-black" />
+          </label>
+          <button id="csvBtn" type="submit"
+                  class="inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-white text-sm hover:bg-neutral-800 disabled:opacity-50">
+            Process CSV
+          </button>
+
+          <!-- Progress (hidden until processing) -->
+          <div id="csvProgress" class="space-y-2 hidden">
+            <div class="h-2 w-full bg-gray-200 rounded">
+              <div id="csvBar" class="h-2 bg-black rounded" style="width:0%"></div>
+            </div>
+            <p id="status" class="text-xs text-gray-700">CSV columns: serial (optional), ytLink, startTime, endTime.</p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    const SETTINGS_KEY = 'ytgif:settings';
+    const QUALITY_OPTIONS = [
+      { value: '144p', label: '144p', width: 256 },
+      { value: '240p', label: '240p', width: 426 },
+      { value: '360p', label: '360p', width: 640 },
+      { value: '480p', label: '480p', width: 854 },
+      { value: '720p', label: '720p', width: 1280 },
+      { value: '1080p', label: '1080p', width: 1920 },
+      { value: '1440p', label: '1440p', width: 2560 }
+    ];
+    const DEFAULT_SETTINGS = { fps: 24, quality: '480p' };
+
+    const getQualityOption = (value) => QUALITY_OPTIONS.find((opt) => opt.value === value);
+    const normalizeQualityValue = (value) => {
+      const raw = (value ?? '').toString().trim().toLowerCase();
+      if (!raw) return DEFAULT_SETTINGS.quality;
+      const candidates = [raw, raw.endsWith('p') ? raw : `${raw}p`];
+      for (const candidate of candidates) {
+        const match = QUALITY_OPTIONS.find((opt) => opt.value === candidate);
+        if (match) return match.value;
+      }
+      return DEFAULT_SETTINGS.quality;
+    };
+    const clampFps = (value) => {
+      const num = Number(value);
+      if (!Number.isFinite(num)) return DEFAULT_SETTINGS.fps;
+      const rounded = Math.round(num);
+      return Math.min(60, Math.max(7, rounded));
+    };
+    const normalizeSettings = (raw) => {
+      const candidate = raw && typeof raw === 'object' ? raw : {};
+      return {
+        fps: clampFps(candidate.fps ?? candidate.gifFps ?? DEFAULT_SETTINGS.fps),
+        quality: normalizeQualityValue(candidate.quality ?? candidate.gifQuality ?? DEFAULT_SETTINGS.quality)
+      };
+    };
+    const loadSettings = () => {
+      try {
+        const saved = localStorage.getItem(SETTINGS_KEY);
+        if (!saved) return { ...DEFAULT_SETTINGS };
+        return normalizeSettings(JSON.parse(saved));
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    };
+    const saveSettings = (settings) => {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch {}
+    };
+
+    const fpsInput = el('settingFps');
+    const qualitySelect = el('settingQuality');
+    const summaryEl = el('settingsSummary');
+    const resetBtn = el('resetSettings');
+
+    let currentSettings = normalizeSettings(loadSettings());
+
+    const applySettingsToInputs = () => {
+      if (fpsInput) fpsInput.value = currentSettings.fps;
+      if (qualitySelect) qualitySelect.value = currentSettings.quality;
+    };
+    const updateSettingsSummary = () => {
+      if (!summaryEl) return;
+      const qualityOption = getQualityOption(currentSettings.quality);
+      const qualityText = qualityOption ? `${qualityOption.label} (${qualityOption.width}px)` : currentSettings.quality || 'custom';
+      summaryEl.textContent = `Using ${currentSettings.fps} fps at ${qualityText}`;
+    };
+    const commitSettings = (next) => {
+      currentSettings = normalizeSettings(next);
+      applySettingsToInputs();
+      updateSettingsSummary();
+      saveSettings(currentSettings);
+    };
+
+    applySettingsToInputs();
+    updateSettingsSummary();
+
+    if (fpsInput) {
+      const syncFps = () => {
+        const fps = clampFps(fpsInput.value);
+        if (fps !== currentSettings.fps) {
+          commitSettings({ ...currentSettings, fps });
+        } else {
+          fpsInput.value = fps;
+        }
+      };
+      fpsInput.addEventListener('change', syncFps);
+      fpsInput.addEventListener('blur', syncFps);
+    }
+
+    if (qualitySelect) {
+      const syncQuality = () => {
+        const nextQuality = normalizeQualityValue(qualitySelect.value);
+        if (nextQuality !== currentSettings.quality) {
+          commitSettings({ ...currentSettings, quality: nextQuality });
+        } else {
+          qualitySelect.value = currentSettings.quality;
+        }
+      };
+      qualitySelect.addEventListener('change', syncQuality);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => commitSettings({ ...DEFAULT_SETTINGS }));
+    }
+
+    const settingsBadge = () => {
+      const option = getQualityOption(currentSettings.quality);
+      return option ? `${option.label} @ ${currentSettings.fps}fps` : `${currentSettings.fps}fps`;
+    };
+
+    // Single Convert with SSE
+    el('convertBtn').addEventListener('click', async () => {
+      const ytLink = el('ytLink').value.trim();
+      const s = parseFloat(el('startTime').value);
+      const e = parseFloat(el('endTime').value);
+
+      const box = el('singleProgress');
+      const bar = el('singleBar');
+      const status = el('singleStatus');
+      const out = el('singleResult');
+
+      // reset view
+      box.classList.add('hidden');
+      bar.style.width = '0%';
+      status.textContent = '';
+      out.textContent = '';
+
+      if (!ytLink || !Number.isFinite(s) || !Number.isFinite(e) || e <= s) {
+        out.textContent = 'Invalid input: end must be greater than start';
+        return;
+      }
+
+      const btn = el('convertBtn');
+      btn.disabled = true;
+      btn.textContent = 'Starting...';
+
+      let es;
+      try {
+        const r = await fetch('/convert-to-gif', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ytLink, startTime: s, endTime: e, gifFps: currentSettings.fps, gifQuality: currentSettings.quality })
+        });
+        const data = await r.json();
+        if (!data?.jobId) throw new Error(data?.error || 'Failed to create job');
+
+        box.classList.remove('hidden');
+        status.textContent = `queued — ${settingsBadge()}`;
+
+        es = new EventSource(`/events/${data.jobId}`);
+        es.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data || '{}');
+          const pct = Math.max(0, Math.min(100, Number(msg.percent || 0)));
+          const phase = msg.phase || 'waiting';
+          bar.style.width = pct + '%';
+          status.textContent = `${phase}${pct ? ` (${pct}%)` : ''} — ${settingsBadge()}`;
+
+          if (msg.status === 'done' && msg.gifUrl) {
+            out.innerHTML = `<a class="underline" href="${msg.gifUrl}" target="_blank">${msg.gifUrl}</a>
+                   <img class="mt-2 rounded-md border border-gray-200 max-w-full" src="${msg.gifUrl}" alt="GIF preview" />`;
+            es.close();
+            btn.disabled = false;
+            btn.textContent = 'Convert to GIF';
+            box.classList.add('hidden');
+          } else if (msg.status === 'error') {
+            out.textContent = msg.error || 'Error';
+            es.close();
+            btn.disabled = false;
+            btn.textContent = 'Convert to GIF';
+            box.classList.add('hidden');
+          }
+        };
+        es.onerror = () => { status.textContent = `Reconnecting… — ${settingsBadge()}`; };
+      } catch (err) {
+        out.textContent = err.message || 'Request failed';
+        btn.disabled = false;
+        btn.textContent = 'Convert to GIF';
+        if (es) es.close();
+        box.classList.add('hidden');
+      }
+    });
+
+    // CSV
+    let csvPoll;
+    el('csvForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = el('csvFile');
+      const btn = el('csvBtn');
+      const progressBox = el('csvProgress');
+      const status = el('status');
+      const bar = el('csvBar');
+
+      if (!fileInput.files.length) {
+        status.textContent = 'Please select a CSV file.';
+        progressBox.classList.add('hidden');
+        return;
+      }
+
+      // Bar
+      bar.style.width = '0%';
+      status.textContent = `Processing... ${settingsBadge()}`;
+      progressBox.classList.remove('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+
+      // Progress
+      csvPoll = setInterval(async () => {
+        try {
+          const pr = await fetch('/csv-progress').then((r) => r.json());
+          if (pr && pr.total > 0) {
+            const pct = Math.round((pr.completed / pr.total) * 100);
+            bar.style.width = pct + '%';
+            const running = pr.running || 0;
+            const last = pr.last ? ` | Row ${pr.last.row} ${pr.last.phase} ${pr.last.percent || 0}%` : '';
+            status.textContent = `Processing ${pr.completed}/${pr.total} (running: ${running})${last} — ${settingsBadge()}`;
+          }
+        } catch {}
+      }, 1000);
+
+      const formData = new FormData();
+      formData.append('csv', fileInput.files[0]);
+      formData.append('gifFps', currentSettings.fps);
+      formData.append('gifQuality', currentSettings.quality);
+
+      try {
+        const response = await fetch('/process-csv', { method: 'POST', body: formData });
+        if (!response.ok) throw new Error('Failed to process CSV');
+
+        let filename = 'updated.csv';
+        const disp = response.headers.get('Content-Disposition') || '';
+        const m = /filename\*?=(?:UTF-8''|")?([^\";]+)/i.exec(disp);
+        if (m && m[1]) {
+          filename = decodeURIComponent(m[1].replace(/"/g, ''));
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+
+        status.textContent = 'Done. Download started.';
+      } catch (err) {
+        status.textContent = 'Error: ' + err.message;
+      } finally {
+        clearInterval(csvPoll);
+        btn.disabled = false;
+        btn.textContent = 'Process CSV';
+        setTimeout(() => { progressBox.classList.add('hidden'); bar.style.width = '0%'; }, 1500);
+      }
+    });
+  </script>
+</body>
+</html>

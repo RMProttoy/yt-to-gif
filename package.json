@@ -1,0 +1,22 @@
+{
+  "name": "yt-gif-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert YouTube video segments to GIFs and process CSV batches.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node check-requirements.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "csv-parser": "^3.0.0",
+    "express": "^4.19.2",
+    "fluent-ffmpeg": "^2.1.2",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.1",
+    "youtube-dl-exec": "^3.0.0"
+  }
+}
